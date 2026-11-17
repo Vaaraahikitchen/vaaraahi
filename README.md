@@ -8,6 +8,7 @@ A dependency-free static website. No build step, no framework — upload the fol
 - `about.html` — Story + tagline
 - `blogs.html` — Blog post listing
 - `blog-business-lunch.html` — Business lunch delivery guide for Frisco
+- `blog-karthika-masam-community-food.html` — Karthika Masam community food event guide
 - `catering.html` — Three packages + how it works
 - `contact.html` — Location / phone / hours (placeholders)
 
