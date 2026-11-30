@@ -258,9 +258,8 @@ function renderSignatureDishes() {
     body.className = "body";
     const h3 = document.createElement("h3"); h3.textContent = s.n;
     const d = document.createElement("p"); d.className = "desc"; d.textContent = s.d;
-    const pr = document.createElement("div"); pr.className = "price";
-    pr.textContent = money(it.p) + (it.fam ? "  ·  Family " + money(it.fam) : "");
-    body.append(h3, d, pr);
+    // Prices live in Toast only, so they can't drift out of date here.
+    body.append(h3, d);
 
     card.append(ph, body);
     grid.appendChild(card);

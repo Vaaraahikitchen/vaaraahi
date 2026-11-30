@@ -4,7 +4,7 @@ A dependency-free static website. No build step, no framework — upload the fol
 
 ## Pages
 - `index.html` — Home (storefront hero, entrance section, signature dishes)
-- `menu.html` — Full menu: live search, category pills, Veg/Non-Veg filter, Cards/List toggle, **199 dishes**
+- `menu.html` — Redirect to the Toast ordering page (see "The menu lives in Toast" below)
 - `about.html` — Story + tagline
 - `blogs.html` — Blog post listing
 - `blog-business-lunch.html` — Business lunch delivery guide for Frisco
@@ -12,8 +12,13 @@ A dependency-free static website. No build step, no framework — upload the fol
 - `catering.html` — Three packages + how it works
 - `contact.html` — Location / phone / hours (placeholders)
 
-## The menu is 1:1 with your spreadsheet
-`js/data.js` is generated directly from `Menu_With_Rates.xlsx`. Every row of every tab appears exactly once:
+## The menu lives in Toast
+Toast is the only source of dishes and prices. Every "Menu" link opens the Toast ordering page, and `menu.html` redirects there so old links and QR codes keep working. The home page signature dishes show photos and descriptions but no prices. To change a dish or price, edit it in Toast — nothing on this site needs updating.
+
+The old on-site menu page (search, filters, 199 dishes) is in git history before this change if you ever want it back.
+
+## Old spreadsheet menu data
+`js/data.js` still feeds the home page signature-dish photos. It was generated directly from `Menu_With_Rates.xlsx`. Every row of every tab appears exactly once:
 
 | Tab | Items | | Tab | Items |
 |---|---|---|---|---|
@@ -47,7 +52,7 @@ The full map is `PHOTO_URLS` at the top of `js/images.js`, one line per dish wit
 Your signage mockups are cropped into `assets/`: `exterior.jpg` (monument sign + building at dusk, the home hero), `storefront.jpg`, `entrance.jpg` (the frosted glass doors) and `team.jpg` (the polo). Replace any of these with real photos of the same shape and nothing else needs changing.
 
 ## Before launch — checklist
-1. **Opening hours** — still the only missing contact detail. Search for "to be added" / "Coming soon"; they appear in the Hours card on `contact.html` and in every page footer. They also need to be set in Toast under **Takeout & delivery → Ordering hours & availability**, which is currently Closed all seven days.
+1. **Opening hours** — done: Mon–Thu 11 AM–11 PM, Fri–Sun 11 AM–12 AM in the Hours card on `contact.html`, every page footer and the JSON-LD. Keep them matching Toast if they change.
 2. **Online ordering** — done. The header button on all five pages, the home hero, the top banner and `contact.html` point to the Toast ordering page:
    `https://order.toasttab.com/online/vaaraahi-biryanis-and-beyond-2550-preston-road`
    `order.html` is a redirect so `vaaraahikitchen.com/order` works for QR codes and print — if the Toast slug ever changes, edit that one file.
@@ -56,8 +61,4 @@ Your signage mockups are cropped into `assets/`: `exterior.jpg` (monument sign +
 5. **Dish photos** — see above.
 
 ## Editing the menu later
-`js/data.js`, one line per dish:
-```js
-{ c:"chk-biryani", n:"Chicken Dum Biryani", p:14.99, fam:29.99, veg:false, img:"chicken-dum-biryani" },
-```
-`p` = price · `fam` = family-pack price · `veg` = green/red mark · `img` = the photo slug. Add or re-price dishes here and the menu page rebuilds itself.
+Edit dishes and prices in Toast. The site picks them up automatically because it links straight to the Toast page.
