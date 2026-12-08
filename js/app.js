@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (document.getElementById("menu-root")) initMenuPage();
   if (document.getElementById("signature-grid")) renderSignatureDishes();
+  initCraving();
 });
 
 /* Shared: build an <img> with branded fallback */
@@ -264,4 +265,102 @@ function renderSignatureDishes() {
     card.append(ph, body);
     grid.appendChild(card);
   });
+}
+
+/* ============================================================
+   "What are you craving?" — floating button + form on every page.
+   Each response is emailed to the restaurant via FormSubmit
+   (formsubmit.co). The very first submission sends an activation
+   email to CRAVING_EMAIL; click "Activate Form" in it once, and
+   every response after that arrives as a normal email.
+   ============================================================ */
+const CRAVING_EMAIL = "vaaraahi.frisco@gmail.com";
+
+function initCraving() {
+  const fab = document.createElement("button");
+  fab.type = "button";
+  fab.className = "crave-fab";
+  fab.innerHTML = '<span aria-hidden="true">&#127835;</span> What are you craving?';
+
+  const dlg = document.createElement("dialog");
+  dlg.className = "crave-dialog";
+  dlg.setAttribute("aria-labelledby", "crave-title");
+  dlg.innerHTML = `
+    <button type="button" class="crave-close" aria-label="Close">&times;</button>
+    <form class="crave-form" novalidate>
+      <p class="eyebrow">Tell our kitchen</p>
+      <h3 id="crave-title">What are you craving?</h3>
+      <p class="crave-sub">Share a dish you'd love to eat at Vaaraahi — on our menu or not. We read every one.</p>
+      <label>Dish you're craving <span class="req">*</span>
+        <input name="dish" required maxlength="120" placeholder="e.g. Gongura Mutton Biryani">
+      </label>
+      <label>Anything else? <span class="opt">(optional)</span>
+        <textarea name="note" rows="3" maxlength="600" placeholder="Spice level, how your family makes it, a dish from your hometown…"></textarea>
+      </label>
+      <div class="crave-row">
+        <label>Your name <span class="opt">(optional)</span>
+          <input name="name" maxlength="80" autocomplete="name">
+        </label>
+        <label>Email or phone <span class="opt">(optional)</span>
+          <input name="contact" maxlength="120" autocomplete="email" placeholder="So we can tell you when it's on">
+        </label>
+      </div>
+      <input type="text" name="_honey" class="crave-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn btn-solid">Send to the kitchen</button>
+      <p class="crave-status" role="status" aria-live="polite"></p>
+    </form>`;
+
+  document.body.append(fab, dlg);
+  const form = dlg.querySelector("form");
+  const status = dlg.querySelector(".crave-status");
+  const submit = form.querySelector('button[type="submit"]');
+
+  fab.addEventListener("click", () => {
+    status.textContent = ""; status.className = "crave-status";
+    dlg.showModal();
+    form.dish.focus();
+  });
+  dlg.querySelector(".crave-close").addEventListener("click", () => dlg.close());
+  // Close when clicking the dimmed backdrop
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const dish = form.dish.value.trim();
+    if (!dish) { form.dish.focus(); showStatus("Please tell us the dish you're craving.", "err"); return; }
+    if (form._honey.value) return; // bot
+
+    submit.disabled = true;
+    showStatus("Sending…", "");
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/" + CRAVING_EMAIL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: "Craving: " + dish,
+          _template: "table",
+          _captcha: "false",
+          "Dish": dish,
+          "Note": form.note.value.trim() || "-",
+          "Name": form.name.value.trim() || "-",
+          "Contact": form.contact.value.trim() || "-",
+          "Page": location.pathname,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.status);
+      if (typeof gtag === "function") gtag("event", "craving_submitted", { dish: dish });
+      form.reset();
+      showStatus("Thank you! Your craving is on its way to our kitchen.", "ok");
+    } catch (err) {
+      showStatus("Sorry, that didn't go through. Please try again, or call us at +1 (214) 277-2666.", "err");
+    } finally {
+      submit.disabled = false;
+    }
+  });
+
+  function showStatus(msg, kind) {
+    status.textContent = msg;
+    status.className = "crave-status" + (kind ? " " + kind : "");
+  }
 }
