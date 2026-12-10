@@ -9,8 +9,15 @@ A dependency-free static website. No build step, no framework — upload the fol
 - `blogs.html` — Blog post listing
 - `blog-business-lunch.html` — Business lunch delivery guide for Frisco
 - `blog-karthika-masam-community-food.html` — Karthika Masam community food event guide
-- `catering.html` — Three packages + how it works
-- `contact.html` — Location / phone / hours (placeholders)
+- `catering.html` — Three packages, how it works, and the full corporate & event catering menu with prices
+- `contact.html` — Location / phone / hours
+
+## Catering menu
+Catering prices are **not** in Toast — they live in two places that must be kept in step:
+- the Catering Menu section of `catering.html`
+- `print/catering-menu.html`, the source for the downloadable `assets/vaaraahi-catering-menu.pdf`
+
+After changing `print/catering-menu.html`, regenerate the PDF with the Edge command in the comment at the top of that file.
 
 ## The menu lives in Toast
 Toast is the only source of dishes and prices. Every "Menu" link opens the Toast ordering page, and `menu.html` redirects there so old links and QR codes keep working. The home page signature dishes show photos and descriptions but no prices. To change a dish or price, edit it in Toast — nothing on this site needs updating.
@@ -57,7 +64,7 @@ Your signage mockups are cropped into `assets/`: `exterior.jpg` (monument sign +
    `https://order.toasttab.com/online/vaaraahi-biryanis-and-beyond-2550-preston-road`
    `order.html` is a redirect so `vaaraahikitchen.com/order` works for QR codes and print — if the Toast slug ever changes, edit that one file.
 3. **Phone** — done: +1 (214) 277-2666 everywhere (tel: links, footers, JSON-LD).
-4. **Address** — `contact.html` shows 2550 Preston Road, Frisco, Texas, with a Google Maps embed and a directions link. **ZIP still needs confirming** before adding it to the address card and JSON-LD.
+4. **Address** — done: 2550 Preston Road, Frisco, TX 75034 on `contact.html` (with a Google Maps embed and directions link) and in the JSON-LD.
 5. **Dish photos** — see above.
 
 ## Editing the menu later

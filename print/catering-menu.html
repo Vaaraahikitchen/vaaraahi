@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>Vaaraahi — Corporate &amp; Event Catering Menu</title>
+<!--
+  Print source for assets/vaaraahi-catering-menu.pdf.
+  Keep prices in step with the Catering Menu section of catering.html.
+  To regenerate the PDF (Windows, from the repo folder):
+    "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --no-pdf-header-footer
+      --virtual-time-budget=5000 --print-to-pdf="%CD%\assets\vaaraahi-catering-menu.pdf"
+      "file:///%CD:\=/%/print/catering-menu.html"
+-->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: Letter; margin: 0.55in 0.6in 0.7in;
+    @bottom-left  { content: "Vaaraahi Biryanis & Beyond · Corporate & Event Catering Menu · (214) 277-2666"; font: 300 7.5pt "Jost", sans-serif; color: #6b5f50; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 300 7.5pt "Jost", sans-serif; color: #6b5f50; }
+  }
+  :root {
+    --burgundy: #7a1424; --red: #A51C30; --gold: #9c7a36; --gold-lt: #C8A15A;
+    --ink: #221c16; --muted: #6b5f50; --line: #e6dccb; --cream: #faf6ee;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Jost", "Segoe UI", sans-serif; font-weight: 300; color: var(--ink); font-size: 10pt; line-height: 1.45; }
+
+
+  header { text-align: center; padding-bottom: 14px; border-bottom: 2px solid var(--gold-lt); }
+  .mark { width: 34px; height: 30px; display: block; margin: 0 auto 4px; }
+  .brand { font-family: "Cinzel", Georgia, serif; font-weight: 600; font-size: 30pt; letter-spacing: 0.28em; color: var(--burgundy); margin-right: -0.28em; }
+  .sub { font-family: "Cinzel", Georgia, serif; font-size: 10.5pt; letter-spacing: 0.16em; color: var(--gold); margin-top: 2px; }
+  .tag { font-family: "Marcellus", Georgia, serif; font-style: italic; color: var(--muted); margin-top: 4px; }
+  .contact { margin-top: 8px; font-size: 9pt; }
+  .contact b { font-weight: 500; color: var(--burgundy); }
+  .contact span { color: var(--gold-lt); margin: 0 6px; }
+  .intro { text-align: center; margin: 12px 0 2px; font-family: "Marcellus", Georgia, serif; color: var(--burgundy); font-size: 10.5pt; }
+
+  h2 {
+    font-family: "Cinzel", Georgia, serif; font-weight: 600; font-size: 12.5pt; letter-spacing: 0.1em;
+    color: var(--burgundy); margin-top: 20px; padding-bottom: 4px; border-bottom: 1px solid var(--gold-lt);
+    break-after: avoid;
+  }
+  .note { font-style: italic; color: var(--muted); font-size: 9pt; margin: 5px 0 8px; break-after: avoid; }
+
+  .pkg { border-left: 3px solid var(--gold-lt); background: var(--cream); padding: 9px 12px; margin-top: 9px; break-inside: avoid; }
+  .pkg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .pkg h3 { font-family: "Marcellus", Georgia, serif; font-weight: 400; font-size: 12pt; color: var(--ink); }
+  .pkg .price { font-family: "Marcellus", Georgia, serif; font-size: 13pt; color: var(--red); white-space: nowrap; }
+  .pkg .price small { font-family: "Jost", sans-serif; font-size: 8pt; color: var(--muted); }
+  .pkg .min { font-size: 8.5pt; color: var(--muted); margin: 1px 0 4px; }
+  .pkg p { font-size: 9.3pt; }
+  .pkg p b { font-weight: 500; color: var(--burgundy); }
+
+  .tags { font-size: 7.3pt; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gold); font-weight: 400; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  thead { display: table-header-group; }
+  th {
+    background: var(--burgundy); color: #fff; font-weight: 500; font-size: 8pt; letter-spacing: 0.06em;
+    text-transform: uppercase; text-align: left; padding: 5px 8px; white-space: nowrap;
+  }
+  th.r, td.r { text-align: right; }
+  td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 9.3pt; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #fcfaf6; }
+  td .n { font-family: "Marcellus", Georgia, serif; font-size: 10.5pt; color: var(--ink); }
+  td .n small { font-family: "Jost", sans-serif; font-size: 8pt; color: var(--muted); }
+  td .d { color: var(--muted); font-size: 8.6pt; }
+  td.p { font-family: "Marcellus", Georgia, serif; font-size: 10.5pt; color: var(--red); white-space: nowrap; text-align: right; }
+  td.tg { width: 30%; }
+  td.sz { width: 20%; color: var(--muted); font-size: 8.8pt; }
+
+  .guide { margin-top: 20px; border: 1px solid var(--gold-lt); background: var(--cream); padding: 10px 14px; break-inside: avoid; }
+  .guide h3 { font-family: "Cinzel", Georgia, serif; font-size: 10.5pt; letter-spacing: 0.08em; color: var(--burgundy); margin-bottom: 4px; }
+  .guide li { margin: 2px 0 2px 16px; font-size: 9.3pt; }
+  .guide li b { font-weight: 500; color: var(--burgundy); }
+  .order { text-align: center; margin-top: 12px; font-family: "Marcellus", Georgia, serif; font-size: 11pt; color: var(--burgundy); }
+  .order b { color: var(--red); font-weight: 400; }
+</style>
+</head>
+<body>
+
+
+<header>
+  <svg class="mark" viewBox="0 0 40 36" aria-hidden="true"><g fill="#A51C30" transform="translate(20,20)">
+    <path d="M0,-16 C6,-9 6,-2 0,4 C-6,-2 -6,-9 0,-16Z"/>
+    <path d="M-7,-4 C1,-6 6,-1 7,6 C-1,8 -6,3 -7,-4Z" transform="rotate(-52)"/>
+    <path d="M7,-4 C-1,-6 -6,-1 -7,6 C1,8 6,3 7,-4Z" transform="rotate(52)"/>
+  </g></svg>
+  <div class="brand">VAARAAHI</div>
+  <div class="sub">BIRYANIS &amp; BEYOND &mdash; CORPORATE &amp; EVENT CATERING MENU</div>
+  <div class="tag">Sealed with tradition.</div>
+  <div class="contact"><b>Location:</b> 2550 Preston Rd, Frisco, TX 75034<span>|</span><b>Phone:</b> (214) 277-2666<span>|</span><b>Online:</b> vaaraahikitchen.com</div>
+</header>
+<p class="intro">Authentic Hyderabadi Dum Biryanis &middot; Slow-Simmered Curries &middot; Tandoori Starters &middot; Freshly Baked Naan</p>
+
+<h2>1. Per-Person Catering Packages</h2>
+<p class="note">All packages include disposable plates, napkins, heavy-duty serving spoons/tongs, and eco-friendly cutlery kits.</p>
+
+<div class="pkg">
+  <div class="pkg-head"><h3>The Executive Biryani &amp; Curry Feast</h3><div class="price">$17.99 <small>/ person</small></div></div>
+  <div class="min">Minimum 10 guests &middot; +$1.00/person for Chicken Boneless Biryani</div>
+  <p><b>Choice of 1 appetizer:</b> Vegetable Samosas or Gobi/Paneer 65 &middot; <b>Choice of 1 signature biryani:</b> Hyderabadi Chicken Dum, Chicken Boneless (+$1.00/person) or Vegetable Dum &middot; <b>Choice of 1 entrée curry:</b> Butter Chicken or Paneer Tikka Masala &middot; Garlic Naan (1.5 pcs/person), Cucumber Raita, Mirchi Ka Salan and Gulab Jamun (1 pc/person).</p>
+  <div class="tags">Vegetarian, Halal &amp; Nut-Free options</div>
+</div>
+<div class="pkg">
+  <div class="pkg-head"><h3>The Royal Non-Veg Banquet</h3><div class="price">$21.99 <small>/ person</small></div></div>
+  <div class="min">Minimum 12 guests &middot; +$1.00/person for Chicken Boneless Biryani</div>
+  <p>Tandoori Chicken Skewers, Hyderabadi Chicken Dum Biryani (or Chicken Boneless Biryani +$1.00/person), Goat Curry, Butter Chicken, Garlic Naan, Steamed Basmati Rice, Cucumber Raita, Mirchi Ka Salan, and Double Ka Meetha or Gulab Jamun.</p>
+  <div class="tags">Halal</div>
+</div>
+<div class="pkg">
+  <div class="pkg-head"><h3>South Indian Morning Breakfast Spread</h3><div class="price">$14.99 <small>/ person</small></div></div>
+  <div class="min">Minimum 10 guests</div>
+  <p>Steamed Idlis (2 pcs/person), Crispy Medu Vada (1 pc/person), Puffy Puri with Potato Masala Bhaji (2 puris/person), Hot Sambar, Peanut Chutney, Tomato-Ginger Chutney, and Rava Kesari or Upma.</p>
+  <div class="tags">Vegetarian &middot; Vegan options &middot; Contains peanuts</div>
+</div>
+
+<h2>2. Individually Packaged Executive Lunch Boxes</h2>
+<p class="note">Individually sealed and labeled for office meetings, medical/pharma reps, and hybrid teams. Minimum order: 8 boxes.</p>
+<table>
+  <thead><tr><th>Executive Box Selection</th><th>Dietary Tags</th><th class="r">Per Box</th></tr></thead>
+  <tbody>
+    <tr><td><div class="n">Hyderabadi Chicken Dum Biryani Box</div><div class="d">Aged basmati rice layered with marinated bone-in chicken, saffron &amp; mint; served with raita, salan &amp; 1 Gulab Jamun.</div></td><td class="tg tags">Halal, Gluten&#8209;Free</td><td class="p">$15.99</td></tr>
+    <tr><td><div class="n">Vijayawada Boneless Chicken Biryani Box</div><div class="d">Vijayawada-style spiced boneless chicken over fragrant saffron basmati rice with raita, salan &amp; 1 Gulab Jamun.</div></td><td class="tg tags">Halal, Gluten&#8209;Free</td><td class="p">$16.99</td></tr>
+    <tr><td><div class="n">Hyderabadi Goat Dum Biryani Box</div><div class="d">Tender bone-in goat slow-cooked dum style with aged basmati rice; served with raita, salan &amp; 1 Gulab Jamun.</div></td><td class="tg tags">Halal, Gluten&#8209;Free</td><td class="p">$18.99</td></tr>
+    <tr><td><div class="n">Paneer &amp; Vegetable Dum Biryani Box</div><div class="d">Spiced paneer cubes and seasonal vegetables layered with saffron basmati rice; served with raita, salan &amp; 1 Gulab Jamun.</div></td><td class="tg tags">Vegetarian, Gluten&#8209;Free</td><td class="p">$14.99</td></tr>
+    <tr><td><div class="n">Butter Chicken &amp; Naan Executive Box</div><div class="d">Creamy tomato-fenugreek chicken curry with steamed basmati rice, 1 Garlic Naan, kachumber salad &amp; 1 Gulab Jamun.</div></td><td class="tg tags">Halal</td><td class="p">$15.99</td></tr>
+    <tr><td><div class="n">Paneer Tikka Masala &amp; Naan Executive Box</div><div class="d">Chargrilled paneer cubes in spiced tomato-cream gravy with steamed basmati rice, 1 Garlic Naan, salad &amp; 1 Gulab Jamun.</div></td><td class="tg tags">Vegetarian</td><td class="p">$14.99</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Signature Biryani Trays</h2>
+<p class="note">Every biryani tray includes generous portions of Cucumber Raita and Mirchi Ka Salan.</p>
+<table>
+  <thead><tr><th>Biryani Tray Variety</th><th>Dietary Tags</th><th class="r">Half (8&ndash;10)</th><th class="r">Full (18&ndash;20)</th></tr></thead>
+  <tbody>
+    <tr><td><div class="n">Hyderabadi Chicken Dum Biryani <small>(Bone-In)</small></div></td><td class="tg tags">Halal, Gluten&#8209;Free</td><td class="p">$84.99</td><td class="p">$159.99</td></tr>
+    <tr><td><div class="n">Chicken Boneless Biryani <small>(Vijayawada Style)</small></div></td><td class="tg tags">Halal, Gluten&#8209;Free</td><td class="p">$94.99</td><td class="p">$169.99</td></tr>
+    <tr><td><div class="n">Hyderabadi Goat Dum Biryani <small>(Bone-In)</small></div></td><td class="tg tags">Halal, Gluten&#8209;Free</td><td class="p">$109.99</td><td class="p">$209.99</td></tr>
+    <tr><td><div class="n">Paneer Dum Biryani</div></td><td class="tg tags">Vegetarian, Gluten&#8209;Free</td><td class="p">$79.99</td><td class="p">$149.99</td></tr>
+    <tr><td><div class="n">Hyderabadi Vegetable Dum Biryani</div></td><td class="tg tags">Vegetarian, Gluten&#8209;Free</td><td class="p">$69.99</td><td class="p">$129.99</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Entrée Curry Trays</h2>
+<p class="note">Rich, slow-simmered gravies built to hold heat during transport. Order steamed basmati rice or naan separately.</p>
+<table>
+  <thead><tr><th>Curry Tray Selection</th><th>Dietary Tags</th><th class="r">Half (8&ndash;10)</th><th class="r">Full (18&ndash;20)</th></tr></thead>
+  <tbody>
+    <tr><td><div class="n">Butter Chicken <small>(Murgh Makhani)</small></div></td><td class="tg tags">Halal, Gluten&#8209;Free</td><td class="p">$84.99</td><td class="p">$159.99</td></tr>
+    <tr><td><div class="n">Chicken Tikka Masala</div></td><td class="tg tags">Halal, Gluten&#8209;Free</td><td class="p">$84.99</td><td class="p">$159.99</td></tr>
+    <tr><td><div class="n">Andhra Spicy Chicken Curry</div></td><td class="tg tags">Halal, Gluten&#8209;Free, Dairy&#8209;Free</td><td class="p">$84.99</td><td class="p">$159.99</td></tr>
+    <tr><td><div class="n">Traditional Goat Curry <small>(Bone-In)</small></div></td><td class="tg tags">Halal, Gluten&#8209;Free, Dairy&#8209;Free</td><td class="p">$104.99</td><td class="p">$199.99</td></tr>
+    <tr><td><div class="n">Paneer Tikka Masala</div></td><td class="tg tags">Vegetarian, Gluten&#8209;Free</td><td class="p">$79.99</td><td class="p">$149.99</td></tr>
+    <tr><td><div class="n">Dal Tadka <small>(Yellow Lentil Tempered Curry)</small></div></td><td class="tg tags">Vegetarian, Vegan, Gluten&#8209;Free</td><td class="p">$59.99</td><td class="p">$109.99</td></tr>
+    <tr><td><div class="n">Chana Masala <small>(Spiced Chickpea Curry)</small></div></td><td class="tg tags">Vegetarian, Vegan, Gluten&#8209;Free</td><td class="p">$64.99</td><td class="p">$119.99</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Party Appetizers &amp; Starters</h2>
+<table>
+  <thead><tr><th>Appetizer Selection</th><th>Portion Size</th><th>Dietary Tags</th><th class="r">Price</th></tr></thead>
+  <tbody>
+    <tr><td><div class="n">Crispy Vegetable Samosas</div><div class="d">With tamarind &amp; mint chutneys</div></td><td class="sz">20 pcs (serves 10)</td><td class="tg tags">Vegetarian, Vegan</td><td class="p">$39.99</td></tr>
+    <tr><td><div class="n">Punjabi Samosa</div><div class="d">Flaky pastry filled with spiced potatoes &amp; peas, with chutneys</div></td><td class="sz">20 pcs (serves 10)</td><td class="tg tags">Vegetarian, Vegan</td><td class="p">$44.99</td></tr>
+    <tr><td><div class="n">Gobi 65 / Chili Gobi</div><div class="d">Crispy spiced cauliflower</div></td><td class="sz">Half tray (serves 8&ndash;10)</td><td class="tg tags">Vegetarian, Vegan</td><td class="p">$64.99</td></tr>
+    <tr><td><div class="n">Paneer 65 / Chili Paneer</div></td><td class="sz">Half tray (serves 8&ndash;10)</td><td class="tg tags">Vegetarian</td><td class="p">$74.99</td></tr>
+    <tr><td><div class="n">Chicken 65 / Chili Chicken</div><div class="d">South Indian style</div></td><td class="sz">Half tray (serves 8&ndash;10)</td><td class="tg tags">Halal, Dairy&#8209;Free</td><td class="p">$79.99</td></tr>
+    <tr><td><div class="n">Tandoori Chicken Tikka Skewers</div><div class="d">With mint chutney</div></td><td class="sz">24 pcs (serves 8&ndash;10)</td><td class="tg tags">Halal, Gluten&#8209;Free</td><td class="p">$84.99</td></tr>
+  </tbody>
+</table>
+
+<h2>6. Breads, Rice, Sides &amp; Desserts</h2>
+<table>
+  <thead><tr><th>Side / Bread / Dessert Item</th><th>Portion Size</th><th>Dietary Tags</th><th class="r">Price</th></tr></thead>
+  <tbody>
+    <tr><td><div class="n">Garlic Naan Basket</div></td><td class="sz">20 pcs (serves 10)</td><td class="tg tags">Vegetarian</td><td class="p">$44.99</td></tr>
+    <tr><td><div class="n">Plain Butter Naan Basket</div></td><td class="sz">20 pcs (serves 10)</td><td class="tg tags">Vegetarian</td><td class="p">$39.99</td></tr>
+    <tr><td><div class="n">Steamed White Basmati Rice</div></td><td class="sz">Half tray (serves 10&ndash;12)</td><td class="tg tags">Vegetarian, Vegan, Gluten&#8209;Free</td><td class="p">$34.99</td></tr>
+    <tr><td><div class="n">Extra Cucumber Raita</div></td><td class="sz">32 oz bowl (serves 10)</td><td class="tg tags">Vegetarian, Gluten&#8209;Free</td><td class="p">$12.99</td></tr>
+    <tr><td><div class="n">Extra Mirchi Ka Salan</div></td><td class="sz">32 oz bowl (serves 10)</td><td class="tg tags">Vegetarian, Vegan, Gluten&#8209;Free</td><td class="p">$14.99</td></tr>
+    <tr><td><div class="n">Gulab Jamun Tray</div></td><td class="sz">20 pcs (serves 10)</td><td class="tg tags">Vegetarian</td><td class="p">$39.99</td></tr>
+    <tr><td><div class="n">Rava Kesari / Pineapple Halwa</div></td><td class="sz">Half tray (serves 10&ndash;12)</td><td class="tg tags">Vegetarian</td><td class="p">$44.99</td></tr>
+  </tbody>
+</table>
+
+<div class="guide">
+  <h3>Catering Ordering &amp; Delivery Guidelines</h3>
+  <ul>
+    <li><b>Order minimum:</b> $150.00 for catering delivery.</li>
+    <li><b>Delivery area:</b> Frisco, Plano (Legacy West), McKinney, Allen, Prosper and Celina &mdash; within 15&ndash;20 miles of 2550 Preston Rd, Frisco, TX.</li>
+    <li><b>Chafing setup add-on:</b> Disposable wire chafing rack + 2 Sterno fuel cans + water pan, $14.99 per set.</li>
+  </ul>
+</div>
+<p class="order">To order or request a quote, call <b>(214) 277-2666</b> or visit <b>vaaraahikitchen.com/catering</b></p>
+
+</body>
+</html>
